@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muqaddas - The Secret Kingdom</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ height:100vh;
+ overflow:hidden;
+ font-family:Georgia,serif;
+ color:white;
+ background:#101e38;
+}
+
+.screen{
+ display:none;
+ width:100%;
+ height:100vh;
+ height:100svh;
+ padding:20px;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ overflow:hidden;
+ text-align:center;
+ background:linear-gradient(135deg,#101e38,#24576a,#b18b60);
+}
+
+.screen.active{display:flex}
+
+.content{
+ width:100%;
+ max-width:650px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:16px;
+ z-index:2;
+}
+
+h1{
+ font-size:clamp(30px,8vw,55px);
+ color:#ffe5b2;
+ text-shadow:0 0 18px #d9b477;
+}
+
+h2{
+ color:#f6d9a6;
+ font-size:clamp(21px,5vw,30px);
+}
+
+p{
+ font-size:clamp(14px,3.5vw,18px);
+ line-height:1.65;
+}
+
+.big{font-size:55px}
+
+.card{
+ width:95%;
+ max-width:550px;
+ padding:22px;
+ border:1px solid #e6c58d88;
+ border-radius:22px;
+ background:#ffffff17;
+ backdrop-filter:blur(9px);
+ box-shadow:0 0 28px #061a2b55;
+}
+
+button{
+ padding:12px 23px;
+ border-radius:30px;
+ border:1px solid #f1d49d;
+ background:#ffffff20;
+ color:white;
+ font-size:15px;
+ cursor:pointer;
+ transition:.3s;
+}
+
+button:hover{
+ background:#f1d49d;
+ color:#142d43;
+ transform:scale(1.06);
+}
+
+.nav{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:10px;
+}
+
+.gold{
+ color:#ffe3a8;
+ text-shadow:0 0 15px #f3d28e;
+}
+
+.line{
+ width:110px;
+ height:2px;
+ background:linear-gradient(90deg,transparent,#f4d49a,transparent);
+}
+
+.floating{
+ position:fixed;
+ bottom:-45px;
+ pointer-events:none;
+ z-index:1;
+ animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+ 15%{opacity:.9}
+ 100%{transform:translateY(-115vh) rotate(100deg);opacity:0}
+}
+
+@media(max-height:680px){
+ .content{gap:9px}
+ .card{padding:12px}
+ .big{font-size:38px}
+ p{font-size:14px}
+ button{padding:9px 16px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1 WELCOME -->
+<section class="screen active">
+<div class="content">
+ <div class="big">👑 💎 🌙</div>
+ <p>A Secret Place Has Been Created For Someone Special</p>
+ <h1>MUQADDAS</h1>
+ <div class="line"></div>
+ <h2>THE SECRET KINGDOM</h2>
+ <p>Welcome To Your Magical World!</p>
+ <button onclick="go(1)">Enter The Kingdom ✨</button>
+</div>
+</section>
+
+<!-- 2 ROYAL WELCOME -->
+<section class="screen">
+<div class="content">
+ <div class="big">🏰</div>
+ <h1>Welcome, Queen!</h1>
+ <div class="card">
+  <h2>Dear Muqaddas 👑</h2>
+  <p>Every kingdom needs a queen, and this little kingdom belongs to you.</p>
+  <p>Here, every corner holds a surprise and every page has a special message.</p>
+  <h2 class="gold">Your Majesty! 💙</h2>
+ </div>
+ <div class="nav">
+  <button onclick="go(0)">Back</button>
+  <button onclick="go(2)">Next ➜</button>
+ </div>
+</div>
+</section>
+
+<!-- 3 SECRET MESSAGE -->
+<section class="screen">
+<div class="content">
+ <div class="big">📜</div>
+ <h1>A Royal Message</h1>
+ <div class="card">
+  <h2>To My Favourite Queen</h2>
+  <p>You are one of a kind.</p>
+  <p>Your presence makes ordinary moments memorable.</p>
+  <p>May you always find reasons to smile and countless reasons to feel proud.</p>
+  <h2 class="gold">Never Forget Your Worth! ✨</h2>
+ </div>
+ <div class="nav">
+  <button onclick="go(1)">Back</button>
+  <button onclick="go(3)">Next ➜</button>
+ </div>
+</div>
+</section>
+
+<!-- 4 SECRET TREASURE -->
+<section class="screen">
+<div class="content">
+ <div class="big">🎁</div>
+ <h1>The Royal Treasure</h1>
+ <div class="card">
+  <h2>A Treasure For You</h2>
+  <p>Every treasure does not shine with gold.</p>
+  <p>Some treasures are made of happiness, kindness, memories and beautiful people.</p>
+  <p>And this little treasure is a reminder of how special you are.</p>
+  <button onclick="revealTreasure()">Unlock Treasure 🔐</button>
+  <p id="treasure">A secret is waiting...</p>
+ </div>
+ <div class="nav">
+  <button onclick="go(2)">Back</button>
+  <button onclick="go(4)">Next ➜</button>
+ </div>
+</div>
+</section>
+
+<!-- 5 ROYAL TITLES -->
+<section class="screen">
+<div class="content">
+ <div class="big">💎</div>
+ <h1>Meet The Queen</h1>
+ <div class="card">
+  <h2>Queen Muqaddas 👑</h2>
+  <p>The Queen of this little kingdom.</p>
+  <h2>Dear Maddo 💙</h2>
+  <p>The sweetest name for a special person.</p>
+  <h2>Madam Ji 🌷</h2>
+  <p>Always royal, always wonderful.</p>
+  <h2>My Royal Princess ✨</h2>
+  <p>Born to shine in her own way.</p>
+ </div>
+ <div class="nav">
+  <button onclick="go(3)">Back</button>
+  <button onclick="go(5)">Next ➜</button>
+ </div>
+</div>
+</section>
+
+<!-- 6 SECRET LETTER -->
+<section class="screen">
+<div class="content">
+ <div class="big">✉️</div>
+ <h1>The Secret Letter</h1>
+ <div class="card">
+  <h2>A Letter Just For You</h2>
+  <p id="letter">A little letter is waiting behind this button.</p>
+  <button onclick="openLetter()">Open My Letter 💌</button>
+ </div>
+ <div class="nav">
+  <button onclick="go(4)">Back</button>
+  <button onclick="go(6)">Next ➜</button>
+ </div>
+</div>
+</section>
+
+<!-- 7 MAGIC GARDEN -->
+<section class="screen">
+<div class="content">
+ <div class="big">🦋 🌸</div>
+ <h1>The Magic Garden</h1>
+ <div class="card">
+  <h2>A Garden Of Happiness</h2>
+  <p>Imagine a beautiful garden filled with flowers, glowing lights and peaceful evenings.</p>
+  <p>May your life be just as beautiful, colourful and peaceful.</p>
+  <h2 class="gold">Keep Blooming! 🌷</h2>
+ </div>
+ <div class="nav">
+  <button onclick="go(5)">Back</button>
+  <button onclick="go(7)">Next ➜</button>
+ </div>
+</div>
+</section>
+
+<!-- 8 SPECIAL DUA -->
+<section class="screen">
+<div class="content">
+ <div class="big">🤲 🌙</div>
+ <h1 class="gold">A Royal Dua</h1>
+ <div class="card">
+  <h2>May Allah Protect You</h2>
+  <p>May Allah fill your life with happiness, your heart with peace and your future with endless blessings.</p>
+  <p>May He protect you from every difficulty, guide you towards goodness and grant you success in everything you do.</p>
+  <p>May all your beautiful dreams come true.</p>
+  <h2 class="gold">Ameen! 🤍</h2>
+ </div>
+ <div class="nav">
+  <button onclick="go(6)">Back</button>
+  <button onclick="go(8)">Next ➜</button>
+ </div>
+</div>
+</section>
+
+<!-- 9 LITTLE QUIZ -->
+<section class="screen">
+<div class="content">
+ <div class="big">❓ 💎</div>
+ <h1>Queen's Little Quiz</h1>
+ <div class="card">
+  <h2>Who Owns This Kingdom?</h2>
+  <p>Choose your answer!</p>
+  <button onclick="quiz('Correct! This kingdom belongs to Queen Muqaddas! 👑')">Queen Muqaddas</button>
+  <button onclick="quiz('Try again, Your Majesty! 💙')">Someone Else</button>
+  <p id="quizResult">Your answer will appear here.</p>
+ </div>
+ <div class="nav">
+  <button onclick="go(7)">Back</button>
+  <button onclick="go(9)">Next ➜</button>
+ </div>
+</div>
+</section>
+
+<!-- 10 WISHES -->
+<section class="screen">
+<div class="content">
+ <div class="big">⭐</div>
+ <h1>Wishes For My Queen</h1>
+ <div class="card">
+  <h2>Dear Muqaddas</h2>
+  <p>May your smile never fade.</p>
+  <p>May your hard work bring success.</p>
+  <p>May your heart always stay peaceful.</p>
+  <p>May every new day bring you something wonderful.</p>
+  <h2 class="gold">You Deserve Beautiful Things! 💙</h2>
+ </div>
+ <div class="nav">
+  <button onclick="go(8)">Back</button>
+  <button onclick="go(10)">Next ➜</button>
+ </div>
+</div>
+</section>
+
+<!-- 11 CELEBRATION -->
+<section class="screen">
+<div class="content">
+ <div class="big">🎉 👑</div>
+ <h1>Royal Celebration</h1>
+ <div class="card">
+  <h2>Three Cheers For Muqaddas!</h2>
+  <p>A little happiness, a little magic and a whole lot of good wishes.</p>
+  <p>May your life always have beautiful reasons to celebrate.</p>
+  <button onclick="celebrate()">Start The Celebration ✨</button>
+ </div>
+ <div class="nav">
+  <button onclick="go(9)">Back</button>
+  <button onclick="go(11)">Final Surprise ➜</button>
+ </div>
+</div>
+</section>
+
+<!-- 12 FINAL -->
+<section class="screen">
+<div class="content">
+ <div class="big">👑 💙 🌙</div>
+ <h1>The End?</h1>
+ <div class="card">
+  <h2>Never, My Queen!</h2>
+  <p>This may be the last page of this little kingdom, but beautiful memories and good wishes never end.</p>
+  <p>Keep smiling, keep shining and always stay blessed.</p>
+  <h1>MUQADDAS</h1>
+  <h2 class="gold">Forever The Queen! 💎</h2>
+ </div>
+ <button onclick="go(0)">Return To Kingdom 🏰</button>
+</div>
+</section>
+
+<script>
+let current=0;
+const screens=document.querySelectorAll('.screen');
+
+function go(n){
+ screens[current].classList.remove('active');
+ current=n;
+ screens[current].classList.add('active');
+}
+
+function revealTreasure(){
+ document.getElementById('treasure').innerHTML=
+ "Your real treasure is a heart full of kindness, a life full of blessings and endless reasons to smile! 💎";
+}
+
+function openLetter(){
+ document.getElementById('letter').innerHTML=
+ "Dear Muqaddas, always remember that you deserve happiness, respect, peace and success. May every step of your journey bring you closer to your dreams. Keep shining, Queen! 💙";
+}
+
+function quiz(message){
+ document.getElementById('quizResult').innerHTML=message;
+}
+
+function createFloating(){
+ const symbols=['⭐','✨','🦋','🌸','💎','🌙'];
+ const el=document.createElement('div');
+ el.className='floating';
+ el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+ el.style.left=Math.random()*96+'vw';
+ el.style.fontSize=(17+Math.random()*18)+'px';
+ el.style.animationDuration=(9+Math.random()*6)+'s';
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),16000);
+}
+
+setInterval(createFloating,1300);
+
+function celebrate(){
+ for(let i=0;i<15;i++){
+  setTimeout(createFloating,i*150);
+ }
+}
+</script>
+
+</body>
+</html>
